@@ -1,0 +1,376 @@
+@use "mixin" as m;
+
+body {
+  font-family: "Noto Sans", sans-serif, "Noto Sans JP";
+  color: #333;
+  font-size: 1rem;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: list-item;
+  list-style: none;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: #333;
+  display: inline-block;
+  background-color: transparent;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: bottom;
+  border-style: none;
+  object-fit: cover;
+}
+
+p {
+  display: block;
+  margin-block-start: 1rem;
+  margin-block-end: 1rem;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  unicode-bidi: isolate;
+}
+
+#mainvisual {
+  height: 720px;
+  position: relative;
+  margin-bottom: 120px;
+  .text {
+    position: absolute;
+    top: 280px;
+    left: 10%;
+    z-index: 10;
+    .title {
+      font-size: 2.875rem;
+      font-weight: bold;
+      margin-bottom: 30px;
+      text-shadow: 0 4px 6px #fff;
+    }
+    .btn {
+      background-color: #ff2a2a;
+      border-bottom: 6px solid #9a0413;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1.5rem;
+      display: block;
+      padding: 15px 35px;
+      text-align: center;
+      transition: 0.3s;
+      position: relative;
+    }
+    .btn::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-top: solid 3px #fff;
+      border-right: solid 3px #fff;
+      transform: rotate(45deg);
+      position: absolute;
+      top: 26px;
+      right: 30px;
+    }
+  }
+  .fade {
+    position: absolute;
+    width: 75%;
+    right: 0;
+    top: 0;
+
+    li {
+      width: 75%;
+      height: 100%;
+    }
+    li::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      // 💡 あなたが用意してくれた box-shadow をここに指定します！
+      box-shadow: inset 0px 0px 20px 20px #fff;
+      pointer-events: none; // 影をすり抜けてクリックできるようにする
+      z-index: 1; // 画像より上に重ねる
+    }
+  }
+}
+
+#reason {
+  margin-bottom: 120px;
+  .bg {
+    background-color: #ff2a2a;
+    padding: 80px 0;
+  }
+  .slide {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    padding: 5%;
+    opacity: 1;
+    img {
+      width: auto;
+      height: 60px;
+      margin-right: 30px;
+    }
+  }
+      // 📌 クラス「is-show」がついた瞬間の見た目
+  .slide-left.is-show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .slide-left {
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    margin-bottom: 40px;
+    // 📌 ここから追記：左から出てくるアニメーションの設定
+    opacity: 0;                             // 最初は透明
+    transform: translateX(-100px);          // 最初は左に100pxずらして隠しておく
+    transition: opacity 0.8s, transform 0.8s; // 0.8秒かけて滑らかに動かす
+  }
+        // 📌 クラス「is-show」がついた瞬間の見た目
+        .slide-right.is-show {
+          opacity: 1;
+          transform: translateX(0);
+        }
+  .slide-right {
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    margin-left: auto;
+    // 左の余白を最大にして右に寄せる
+        // 📌 ここから追記：左から出てくるアニメーションの設定
+        opacity: 0;                             // 最初は透明
+        transform: translateX(100px);          // 最初は左に100pxずらして隠しておく
+        transition: opacity 0.8s, transform 0.8s; // 0.8秒かけて滑らかに動かす
+  }
+  .title {
+    color: #ff2a2a;
+    display: block;
+    font-size: 1.75rem;
+    font-weight: bold;
+  }
+}
+
+.section-title {
+  font-size: 2.25rem;
+  margin-bottom: 100px;
+  text-align: center;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  width: 100px;
+  height: 3px;
+  background-color: #333;
+  display: block;
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+}
+
+#voice {
+  // 📌 左右共通のアニメーション初期設定をここに追記
+  .item-left, .item-right {
+    opacity: 0;                            // 最初は透明
+    transform: scale(0);                   // 最初はサイズを「0」にする
+    transform-origin: center center;       // 拡大の中心点をど真ん中にする
+    transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); // ぷるんと弾む動き
+
+    // 📌 画面内に入って is-show がついた瞬間に元の大きさに戻す
+    &.is-show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .item-left {
+    justify-content: flex-start;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 60px;
+    .balloon-text::before {
+      content: "";
+      position: absolute;
+      top: 60%;
+      left: 0px;
+      margin-left: -30px;
+      border-width: 15px;
+      border-style: solid;
+      border-color: transparent rgb(233, 241, 251) transparent transparent;
+      border-image: none;
+      border-right: 15px solid rgb(233, 241, 251);
+    }
+  }
+  .item-right {
+    justify-content: flex-start;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 60px;
+    .balloon-text::before {
+      content: "";
+      position: absolute;
+      top: 60%;
+      right: 0;
+      margin-right: -30px;
+      border-width: 15px;
+      border-style: solid;
+      border-color: transparent transparent transparent rgb(233, 241, 251);
+      border-image: none;
+      border-left: 15px solid rgb(233, 241, 251);
+    }
+    .balloon-text {
+      margin-right: 25px;
+    }
+
+  }
+  .student {
+    img {
+      background-color: rgb(204, 204, 204);
+      margin-bottom: 10px;
+      border-radius: 50%;
+    }
+    .name {
+      font-size: 0.75rem;
+      text-align: center;
+    }
+  }
+    .balloon-text {
+      margin-left: 25px;
+      width: 60%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      background: rgb(233, 241, 251);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+  
+}
+#summary {
+  margin-bottom: 120px;
+  background: url(../img/bg.gif)repeat;
+  animation: fall 10s linear 0s infinite normal none running;
+  padding: 60px 0px;
+  .wrapper {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    li {
+      width: 48%;
+      background-color: rgb(255, 255, 255);
+      margin-bottom: 32px;
+      border-radius: 20px;
+      padding: 60px;
+    }
+  }
+  .menu-title {
+    font-weight: bold;
+    line-height: 1;
+    text-align: center;
+  }
+}
+
+// 📌 追記：アニメーションの「具体的な動き（fall）」を定義するコマンド
+@keyframes fall {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -500px 500px; // 💡 GIF画像のサイズに合わせて適宜調整してください（下へ流れます）
+  }
+}
+
+#entry {
+  margin-bottom: 120px;
+  text-align: center;
+  .title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  .catchphrase {
+    font-size: 1.125rem;
+    margin-bottom: 40px;
+  }
+  .btn {
+    background-color: rgb(255, 42, 42);
+    color: rgb(255, 255, 255);
+    font-size: 1.75rem;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+    border-radius: 40px;
+    border-width: 3px;
+    border-style: solid;
+    border-color: rgb(255, 42, 42);
+    border-image: none;
+    padding: 15px;
+    transition: 0.3s;
+
+  }
+  .btn:hover {
+    background-color: rgb(255, 255, 255);
+    color: rgb(255, 42, 42);
+    border-width: 3px;
+    border-style: solid;
+    border-color: rgb(255, 42, 42);
+    border-image: none;
+  }
+}
+.wrapper {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+#footer {
+  background-color: rgb(232,232,232);
+  padding: 60px 0px 20px;
+  .inner {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    .title {
+      font-weight: bold;
+    }
+    .menu {
+      padding: 10px 0px 0px 10px;
+      .li {
+        margin-bottom: 3px;
+      }
+    }
+  }
+  a {
+    font-size: 0.875rem;
+    transition: 0.3s;
+  }
+  .innner > li {
+    width: 25%;
+  }
+  .copyright {
+    font-size: 0.625rem;
+    text-align: center;
+  }
+}
+
+@include m.sp {
+}

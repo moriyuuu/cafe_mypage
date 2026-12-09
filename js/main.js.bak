@@ -1,0 +1,63 @@
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. 曜日に応じた本日の営業時間の自動表示
+  const hoursEl = document.getElementById('today-hours');
+  const today = new Date().getDay(); // 0:日, 1:月, ..., 6:土
+
+  if (today === 1) {
+    hoursEl.textContent = '本日は定休日です（毎週月曜定休）';
+    const badge = document.querySelector('.badge-available');
+    if (badge) {
+      badge.textContent = '定休日';
+      badge.style.background = '#EAE6DF';
+      badge.style.color = '#6E685F';
+    }
+  } else if (today === 0 || today === 6) {
+    hoursEl.textContent = '本日営業中：08:30 - 19:00';
+  } else {
+    hoursEl.textContent = '本日営業中：09:00 - 18:30';
+  }
+
+  // 2. WEB予約モーダルの開閉制御
+  const modal = document.getElementById('reserve-modal');
+  const openBtns = document.querySelectorAll('.open-modal');
+  const closeBtn = document.querySelector('.close-modal');
+
+  openBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  const closeModal = () => {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+  };
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // 3. 予約フォーム送信時のフィードバック
+  const form = document.getElementById('reserve-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('ご予約を受け付けました。ご来店を心よりお待ちしております。');
+    form.reset();
+    closeModal();
+  });
+
+  // 4. スムーズスクロール
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#' || targetId.length <= 1) return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+});

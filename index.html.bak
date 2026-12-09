@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOMOREBI Coffee & Table | 木漏れ日と、珈琲の香る暮らし。</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">KOMOREBI Coffee & Table</a>
+      <nav class="nav">
+        <a href="#philosophy">Our Philosophy</a>
+        <a href="#menu">Menu</a>
+        <a href="#seasonal">Seasonal Special</a>
+        <a href="#space">The Space</a>
+        <a href="#access">Store Access</a>
+        <a href="#shop">Online Shop</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-reserve open-modal">WEB予約 (Reserve)</button>
+        <button class="icon-btn" aria-label="マイページ">
+          <span class="material-symbols-outlined">person</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="sub-tag">Coffee & Fermentation</span>
+      <h1>木漏れ日と、珈琲の香る暮らし。</h1>
+      <p>自家焙煎スペシャルティコーヒーと、身体にやさしい発酵スコーン・自家製スイーツ。</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">
+          <span class="material-symbols-outlined">restaurant_menu</span> メニューを見る
+        </a>
+        <button class="btn-secondary open-modal">
+          <span class="material-symbols-outlined">calendar_today</span> お席のWEB予約
+        </button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-info">
+        <span class="material-symbols-outlined">schedule</span>
+        <strong>Today's Hours & Seats</strong>
+        <span id="today-hours">本日営業中：08:30 - 19:00</span>
+        <span class="badge-available">空席あり</span>
+      </div>
+      <div class="status-feature">自家焙煎・シングルオリジン</div>
+    </div>
+  </section>
+
+  <!-- Our Philosophy -->
+  <section id="philosophy" class="section container">
+    <span class="section-en">Our Philosophy</span>
+    <h2>一杯の珈琲から、毎日のリズムをととのえる。</h2>
+    <p class="lead-text">
+      朝の光が差し込むカウンターで、丁寧に豆を挽き、お湯を注ぐ。その穏やかな香りと温もりは、慌ただしい日常にそっと深呼吸をもたらします。<br><br>
+      KOMOREBIでは、農園ごとの個性を生かした自家焙煎スペシャルティコーヒーと、身体の巡りを整える発酵・自家製スイーツをご用意しています。一口ごとに、心と身体がやさしくほどけていく時間をお届けします。
+    </p>
+    <div class="pillars">
+      <div class="pillar-item">
+        <span class="material-symbols-outlined">local_fire_department</span>
+        <span>店内自家焙煎</span>
+      </div>
+      <div class="pillar-item">
+        <span class="material-symbols-outlined">bakery_dining</span>
+        <span>自家製発酵食品</span>
+      </div>
+      <div class="pillar-item">
+        <span class="material-symbols-outlined">eco</span>
+        <span>厳選素材の食材</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Menu -->
+  <section id="menu" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-en">Signature Menu</span>
+          <h2>季節を味わう自慢の品</h2>
+        </div>
+        <a href="#all-menu" class="link-arrow">
+          全品一覧 <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="menu-grid">
+        <!-- Item 1 -->
+        <article class="card">
+          <div class="card-img placeholder-img">発酵バタースコーン画像</div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag-highlight">人気 No.1</span>
+              <span class="tag-sub">発酵ベイク 北海道産全粒粉・自家製発酵種</span>
+            </div>
+            <h3>自家製発酵バターのスコーンサンド</h3>
+            <p class="price">¥680</p>
+            <p class="desc">米麹から丁寧に仕込んだ自家製発酵バターの豊かなコクと、外はさっくり中ふんわりなスコーン生地。噛むほどに自然な甘みが口いっぱいに広がります。</p>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="card">
+          <div class="card-img placeholder-img">木漏れ日ブレンド画像</div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag-highlight">Roastery Signature</span>
+              <span class="tag-sub">浅煎りブレンド エチオピア・ルワンダ</span>
+            </div>
+            <h3>木漏れ日ブレンド（浅煎り）</h3>
+            <p class="price">¥620</p>
+            <p class="desc">白桃やジャスミンを思わせるみずみずしい華やかな香りと、きび砂糖のような澄んだ甘み。朝の目覚めや読書のお供に最適な一杯です。</p>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="card">
+          <div class="card-img placeholder-img">自家製プリン＆ラテ画像</div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag-highlight">看板ペアリング</span>
+              <span class="tag-sub">スイーツセット 平飼い卵・きび砂糖</span>
+            </div>
+            <h3>季節の自家製プリン＆カフェラテ</h3>
+            <p class="price">¥850</p>
+            <p class="desc">低温スチームでじっくり火入れしたクラシックな少し固めの昔プリン。ほろ苦いカラメルと濃厚なスチームミルクが贅沢に調和します。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seasonal Special -->
+  <section id="seasonal" class="section container">
+    <span class="section-en">Seasonal Special ・ 新着情報</span>
+    <h2>暮らしに寄り添う、季節の便り。</h2>
+
+    <div class="seasonal-banner">
+      <div class="seasonal-img placeholder-img">甘酒と苺のパフェ画像</div>
+      <div class="seasonal-content">
+        <div class="card-tags">
+          <span class="tag-highlight">3月1日 - 4月中旬限定</span>
+          <span class="tag-sub">春の限定 乳製品・白砂糖不使用</span>
+        </div>
+        <h3>自家製甘酒と苺のヴィーガンパフェ</h3>
+        <p class="desc">米麹のみで自然発酵させた優しい甘さの豆乳クリームに、完熟いちごとみかんを重ねました。グルテンフリーのグラノーラと爽やかなハーブジュレがアクセントです。</p>
+        <div class="seasonal-footer">
+          <span class="price">¥1,180</span>
+          <a href="#seasonal-detail" class="link-arrow">
+            詳しく見る <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- The Space -->
+  <section id="space" class="section bg-light">
+    <div class="container">
+      <span class="section-en">The Space</span>
+      <h2>光と影が揺れる、心地よい居場所。</h2>
+      <p class="lead-text">大きな窓から柔らかな光が差し込み、季節の移ろいを肌で感じられる店内。一人で本を読む時間にも、大切な方や愛犬との語らいにも。</p>
+
+      <div class="space-grid">
+        <div class="space-card">
+          <div class="space-img placeholder-img">読書席・カウンター</div>
+          <p>静かな読書席＆カウンター</p>
+        </div>
+        <div class="space-card">
+          <div class="space-img placeholder-img">テラス席</div>
+          <p>テラス席（ペット歓迎）</p>
+        </div>
+        <div class="space-card">
+          <div class="space-img placeholder-img">ロースティング・アトリエ</div>
+          <p>店内併設のロースティング・アトリエ（毎日焙煎）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Information & Reservation -->
+  <section id="access" class="section container">
+    <span class="section-en">Information</span>
+    <h2>店舗案内・アクセス</h2>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h4>Address</h4>
+        <p><strong>KOMOREBI COFFEE & TABLE</strong><br>
+        〒152-0000 東京都目黒区緑が丘 2-14-8<br>
+        東急大井町線・池上線「旗の台駅」より徒歩4分</p>
+
+        <h4>Hours & Seats</h4>
+        <p>
+          平日：09:00 - 18:30（L.O. 18:00）<br>
+          土日祝：08:30 - 19:00（L.O. 18:30）<br>
+          定休日：毎週月曜日<br>
+          店内24席 / テラス8席（ペット同伴可）
+        </p>
+      </div>
+
+      <div class="reserve-box">
+        <span class="section-en">Online Reservation</span>
+        <h3>心安らぐ特等席を、WEBからいつでも。</h3>
+        <p>窓際の光あふれる席やテラス席をご指定いただけます。お一人様のご利用もお気軽にどうぞ。</p>
+        <button class="btn-primary full-width open-modal">
+          <span class="material-symbols-outlined">calendar_month</span> 席のWEB予約はこちら（24時間受付）
+        </button>
+        <small>キャンセル料はかかりません ・ 予約時間15分前まで調整可能</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-logo">KOMOREBI COFFEE & TABLE</div>
+        <p class="footer-sub">Artisanal Roastery & Botanical Living</p>
+        <p class="footer-desc">木漏れ日の中で、丁寧に抽出された一杯の珈琲と、素朴で温かな器。心静かに五感をほどく、日常の余白をお届けします。</p>
+        <div class="social-icons">
+          <span class="material-symbols-outlined">photo_camera</span>
+          <span class="material-symbols-outlined">chat_bubble</span>
+          <span class="material-symbols-outlined">mail</span>
+        </div>
+      </div>
+
+      <div>
+        <h4>Opening Hours</h4>
+        <p>Weekday (火 - 金) 09:00 - 18:30<br>
+        Weekend (土・日・祝) 08:30 - 19:00<br>
+        Regular Holiday Monday (月曜日定休)<br>
+        <small>※ラストオーダーは閉店の30分前となります</small></p>
+      </div>
+
+      <div>
+        <h4>Store Location & Contact</h4>
+        <p>KOMOREBI COFFEE & TABLE 旗の台本店<br>
+        〒152-0000 東京都目黒区緑が丘 2-14-8 KOMOREBI Terrace 1F<br>
+        Tel: 03-6421-9870<br>
+        Access: 東急大井町線・池上線 徒歩4分</p>
+        <a href="https://google.com" target="_blank" rel="noopener" class="map-link">
+          <span class="material-symbols-outlined">map</span> Google Mapで経路を確認する
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>© 2024 KOMOREBI COFFEE & TABLE. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">特定商取引法に基づく表記</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reservation Modal -->
+  <div id="reserve-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-modal" aria-label="閉じる">&times;</button>
+      <h3>お席のWEB予約</h3>
+      <p class="modal-sub">ご希望の日時と席タイプをお選びください。</p>
+      <form id="reserve-form">
+        <label>日付
+          <input type="date" required>
+        </label>
+        <label>時間
+          <select required>
+            <option value="09:00">09:00</option>
+            <option value="11:00">11:00</option>
+            <option value="14:00">14:00</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </label>
+        <label>ご希望のお席
+          <select>
+            <option value="window">窓際・読書席（1〜2名様）</option>
+            <option value="table">店内テーブル席</option>
+            <option value="terrace">テラス席（ペット同伴可）</option>
+          </select>
+        </label>
+        <label>人数
+          <input type="number" min="1" max="6" value="1" required>
+        </label>
+        <button type="submit" class="btn-primary full-width">予約を確定する</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
